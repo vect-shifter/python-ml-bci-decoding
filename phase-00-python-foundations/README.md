@@ -7,6 +7,9 @@ and understand the error when it fails. There is no shortcut: a student who
 cannot debug a `ModuleNotFoundError` will lose a week in Phase 3 and conclude that
 EEG is impossible.
 
+New to the field? Read [What is a BCI](../docs/what-is-bci.md) first. It explains
+the goal in about 15 minutes, without code.
+
 ## Lectures
 
 | ID | Lecture | Topics | Output | Status |

@@ -12,6 +12,13 @@ learning, cross-session drift, and the 2026 research frontier.
 first line of Python to EEG decoding with classical and deep models. Every lecture
 has notes, runnable code, and exercises. Every phase ends with a project.
 
+**What a BCI is.** A system that reads brain activity and turns it into a control
+signal, so a person can operate a computer or a machine without moving a muscle.
+This repository builds the software side: cleaning that signal and decoding the
+intention behind it. If the field is new to you, read
+[What is a BCI](docs/what-is-bci.md) first. It takes about 15 minutes and has no
+code.
+
 **Why it exists.** Most EEG material is either a paper or a notebook with no
 explanation. Neither teaches the two things that decide whether a BCI result is
 real: leakage and cross-session drift. This course is built around those failure
@@ -102,6 +109,8 @@ python-ml-bci-decoding/
 ├── README.md
 ├── requirements.txt
 ├── LICENSE
+├── docs/
+│   └── what-is-bci.md        field primer for beginners, no code
 ├── phase-00-python-foundations/
 │   ├── README.md
 │   └── lecture-01-setup-and-first-program/
@@ -292,7 +301,7 @@ All course datasets are public and downloadable through MOABB or MNE.
 
 | Dataset | Details | Status |
 | :--- | :--- | :--- |
-| BNCI2014_001 | 9 subjects x 2 sessions, 22 channels, 250 Hz, 288 trials (82.6 MB) | Verified |
+| BNCI2014_001 | 9 subjects x 2 sessions, 4 classes, 22 EEG channels, 250 Hz, 288 trials per session (82.6 MB) | Verified |
 | AlexMI | Motor imagery, CPU-friendly | Verified |
 | BNCI2003_004 | Motor imagery, CPU-friendly | Verified |
 | BNCI2015_004 | Motor imagery, CPU-friendly | Verified |

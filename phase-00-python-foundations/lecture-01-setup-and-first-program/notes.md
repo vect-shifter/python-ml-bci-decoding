@@ -4,6 +4,7 @@
 
 **Topics:** Python, VS Code, virtual environments (`venv`), `pip`, reading tracebacks
 **Expected output:** `hello.py` running in VS Code, printing the NumPy version from inside an isolated `.venv`
+**Next:** [L0.2 Variables, types and operators](../lecture-02-variables-and-types/notes.md)
 
 **Before you start:** nothing. This is the first lecture. If you already have Python
 installed, still read Parts 1 and 2 — the version check and the environment check
@@ -500,7 +501,8 @@ Two exercises have no automatic check:
 ## What comes next
 
 L0.2 stays inside a single file: variables, the five basic types, operators, and
-f-strings. The output is a small BMI calculator. Nothing to install, no new tools.
+f-strings. The output is a small BMI calculator, with nothing to install:
+[L0.2 Variables, types and operators](../lecture-02-variables-and-types/notes.md).
 
 Keep `hello.py` — you will break it again in Phase 1 to demonstrate views and
 copies, and the same three-line file will be your sanity check whenever a new

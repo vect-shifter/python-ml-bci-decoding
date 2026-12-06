@@ -161,7 +161,7 @@ python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl
 
 | ID | Lecture | Topics and output |
 | :--- | :--- | :--- |
-| L0.1 | [Setup and first program](phase-00-python-foundations/lecture-01-setup-and-first-program/notes.md) | Interpreter, install, VS Code, virtual environments, `pip`, reading tracebacks. Output: a running program and a verified environment. |
+| L0.1 | [Setup and first program](phase-00-python-foundations/lecture-01-setup-and-first-program/notes.md) | Interpreter, install, VS Code, virtual environments, `pip`, reading tracebacks. Output: a program printing the NumPy version from inside `.venv`. |
 | L0.2 | Variables, types, operators | Variables as labels, `int`/`float`/`str`/`bool`/`None`, operators, f-strings. Output: BMI calculator. |
 | L0.3 | Lists, tuples, dicts | 0-based indexing, slicing, mutability, `.get()` versus `[]`. Output: EEG metadata structure. |
 | L0.4 | Loops and conditions | `if`/`elif`/`else`, `for`/`while`, indentation, `enumerate`, `zip`. Output: FizzBuzz and a data filter. |

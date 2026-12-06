@@ -1,5 +1,4 @@
-# hello.py
-# Lecture 1, first program. Run with: python hello.py
+import numpy as np
 
 print("Hello, BCI")
-print("Python is running.")
+print("NumPy version:", np.__version__)

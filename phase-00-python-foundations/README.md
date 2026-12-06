@@ -11,7 +11,7 @@ EEG is impossible.
 
 | ID | Lecture | Topics | Output | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| L0.1 | [Setup and first program](lecture-01-setup-and-first-program/notes.md) | Interpreter, installation, VS Code, virtual environments, pip, tracebacks | Running program plus a verified environment | Published |
+| L0.1 | [Setup and first program](lecture-01-setup-and-first-program/notes.md) | Interpreter, installation, VS Code, virtual environments, pip, tracebacks | `hello.py` printing the NumPy version inside `.venv` | Published |
 | L0.2 | Variables, types and operators | Labels versus values, `int`/`float`/`str`/`bool`/`None`, arithmetic, f-strings | BMI calculator | Upcoming |
 | L0.3 | Lists, tuples and dictionaries | 0-based indexing, slicing, mutability, `.get()` versus `[]` | EEG metadata structure | Upcoming |
 | L0.4 | Loops and conditions | `if`/`elif`/`else`, `for`/`while`, indentation, `enumerate`, `zip` | FizzBuzz plus a data filter | Upcoming |

@@ -53,23 +53,24 @@ def task_3_pip_command():
     return ""
 
 
-def task_4_error_name():
+def task_4_numpy_version():
+    """Return the version of NumPy that is importable right now.
+
+    Expected shape: a string such as "2.5.5" — the version this course pins.
+    Hint: import numpy inside this function and read its __version__ attribute.
+    If the import fails, the traceback is part of the exercise.
+    """
+    # TODO
+    return ""
+
+
+def task_5_error_name():
     """This line raises an error:
 
         value = int("seventy")
 
     Return the name of the exception type as a string, e.g. "TypeError".
     Hint: reproduce it in a scratch file and read the last line of the traceback.
-    """
-    # TODO
-    return ""
-
-
-def task_5_import_name():
-    """requirements.txt pins "scikit-learn", but the import name is different.
-
-    Return the module name used in an import statement.
-    Hint: the import that fails with ModuleNotFoundError is the one you want.
     """
     # TODO
     return ""
@@ -97,19 +98,19 @@ def check_3(value):
 
 
 def check_4(value):
-    return isinstance(value, str) and value.strip().lower() == "valueerror"
+    return isinstance(value, str) and value.strip() == "2.5.5"
 
 
 def check_5(value):
-    return isinstance(value, str) and value.strip().lower() == "sklearn"
+    return isinstance(value, str) and value.strip().lower() == "valueerror"
 
 
 CHECKS = [
     ("task_1_interpreter", task_1_interpreter, check_1),
     ("task_2_three_lines", task_2_three_lines, check_2),
     ("task_3_pip_command", task_3_pip_command, check_3),
-    ("task_4_error_name", task_4_error_name, check_4),
-    ("task_5_import_name", task_5_import_name, check_5),
+    ("task_4_numpy_version", task_4_numpy_version, check_4),
+    ("task_5_error_name", task_5_error_name, check_5),
 ]
 
 

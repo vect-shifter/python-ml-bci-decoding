@@ -1,88 +1,58 @@
-# Lecture 1 - Setup and First Program
+# L0.1: Setup and First Program
 
-**Phase 0, Lecture 1 of 5** | ~2 hours (1 hour reading, 1 hour hands-on)
-Next: L0.2 Variables, types and operators *(not published yet)*
+**Phase 0: Python Foundations** | Roadmap ID: `L0.1` | ~2 hours (1 hour reading, 1 hour hands-on)
 
----
+**Topics:** Python, VS Code, virtual environments (`venv`), `pip`, reading tracebacks
+**Expected output:** `hello.py` running in VS Code, printing the NumPy version from inside an isolated `.venv`
 
-## What this lecture covers
-
-This is the only lecture about your machine. By the end you will have a working
-Python installation, an isolated environment for this course, one program that
-runs, and the ability to read the error messages Python gives you.
-
-That last skill matters more than it sounds. Most beginners do not quit because
-programming is hard; they quit because a red traceback looks like a wall. A
-traceback is a report. It tells you the file, the line, the operation, and the
-kind of mistake. Read it and you are already debugging.
-
-Learning objectives:
-
-1. Explain what an interpreter does and how it differs from a compiled language.
-2. Install Python 3.12 or newer and verify it from a terminal.
-3. Run code in two ways: the interactive REPL and a `.py` file.
-4. Create and activate a virtual environment, and explain why one is required.
-5. Install packages with `pip` and pin them in `requirements.txt`.
-6. Read a traceback from the bottom up and identify the failing line.
+**Before you start:** nothing. This is the first lecture. If you already have Python
+installed, still read Parts 1 and 2 — the version check and the environment check
+are where most problems begin.
 
 ---
 
-## 1. What Python actually is
+## Why this lecture exists
 
-Python is a program that reads your source file and executes it. It is not a
-compiler that produces a standalone executable.
+Every later phase assumes three things: you can run a file, you can install a
+package into the right place, and you can read the error when something fails.
 
-The sequence when you run `python hello.py`:
+The third one is the real skill. Beginners do not quit because programming is
+hard; they quit because a red block of text looks like a wall. A traceback is not
+a wall. It is a report that names the file, the line, the operation, and the kind
+of mistake. Read it in the right order and you are already debugging.
 
-1. The interpreter starts.
-2. It parses `hello.py` into bytecode (`__pycache__/hello.cpython-312.pyc`).
-3. A virtual machine executes the bytecode line by line.
-4. When the last line finishes, the process exits with code `0`.
-
-Two consequences you will meet again in this course:
-
-- **Errors appear at execution time.** A file can contain a call to a function
-  that does not exist and still start; it fails only when that line runs. This is
-  exactly what happens in the notebooks of Phase 2 when a pipeline is defined
-  correctly but one step was fit on the wrong data.
-- **Indentation is syntax.** Python uses leading whitespace to define blocks. In
-  most languages braces do this. Here, four spaces are structural, and mixing
-  tabs with spaces is a syntax error.
-
-### REPL versus file
-
-The REPL (Read-Eval-Print Loop) is the interactive prompt, started by running
-`python` with no arguments:
-
-```text
-Python 3.12.7 (main, Oct  1 2024, 12:00:00) [MSC v.1940 64 bit (AMD64)] on win32
-Type "help", "copyright", "credits" or "license" for more information.
->>> 2 + 3
-5
->>> exit()
-```
-
-Use the REPL to check a single expression, inspect a value, or confirm which
-interpreter is active. Use a file for anything you want to keep. This course
-uses files and notebooks, never the REPL for real work.
+By the end of this lecture you will have a working installation, one program that
+proves NumPy is importable, and a repeatable way to diagnose setup failures.
 
 ---
 
-## 2. Installing Python
+## Part 1: Installing Python and VS Code
 
-You need **Python 3.12 or newer**. This is not a preference: NumPy 2.5 and SciPy
-1.18 require 3.12+, and `requirements.txt` pins those versions.
+Two tools, two different jobs:
 
-### Windows
+1. **Python** is the engine. It reads your file and executes it.
+2. **VS Code** is the editor. It is where you write, run, and debug that file.
 
-1. Download the installer from [python.org/downloads](https://www.python.org/downloads/).
-2. On the first screen of the installer, tick **Add python.exe to PATH**. If you
-   miss this, the `python` command will not be found.
-3. Choose **Install Now**.
-4. Close and reopen your terminal. PATH changes are not picked up by terminals
-   that were already open.
+You can write Python in Notepad, and you can run it from any terminal. VS Code is
+used here because the Python extension gives you inline tracebacks, a debugger,
+notebook support, and a terminal already pointed at the right folder.
 
-Verify:
+### Step 1: Install Python
+
+Download the installer from [python.org/downloads](https://www.python.org/downloads/).
+
+You need **Python 3.12 or newer**. This is a hard requirement, not a preference:
+this course pins `numpy==2.5.5` and `scipy==1.18.1`, and both packages declare
+`requires-python >= 3.12`. On Python 3.11, `pip install numpy==2.5.5` fails with
+"No matching distribution found" — the wheel simply does not exist for that
+interpreter.
+
+**Windows — the critical step:** on the first installer screen, tick
+**"Add python.exe to PATH"** before clicking Install. If you skip it, every later
+command fails with `'python' is not recognized`.
+
+After installing, close the terminal and open a new one. PATH changes do not
+reach terminals that were already running.
 
 ```powershell
 python --version
@@ -90,197 +60,254 @@ py --version
 py -0
 ```
 
-`py -0` lists every installed version. The Windows launcher (`py`) is useful when
-several versions coexist; `py -3.12` selects one explicitly.
+- `python --version` should print `Python 3.12.x` or newer.
+- `py` is the Windows launcher; it exists even when `python` is not on PATH.
+- `py -0` lists every installed version, which is how you find out that you have
+  three of them.
 
 If `python` opens the Microsoft Store instead of printing a version, Python is
-not installed and Windows is showing a stub. Install it from python.org and
-reopen the terminal.
+not installed and Windows is showing a stub. Install it from python.org.
 
-### macOS
-
-Install from [python.org](https://www.python.org/downloads/) or with Homebrew:
+**macOS:** install from python.org or with Homebrew, then check:
 
 ```bash
 brew install python@3.12
 python3 --version
 ```
 
-Use `python3`, not `python`; on macOS the bare name may be absent or point to a
-system installation.
+Use `python3`, not `python`. On macOS the bare name may be absent or may point to
+a system installation you should not touch.
 
-### Linux
-
-Use your distribution's package or pyenv:
+**Linux:** use the distribution package. On Debian and Ubuntu the `venv` module is
+a separate package, and `python3 -m venv` fails without it:
 
 ```bash
 sudo apt install python3.12 python3.12-venv
 python3 --version
 ```
 
-The `python3-venv` package is separate on Debian and Ubuntu. Without it,
-`python3 -m venv` fails with a message about `ensurepip`.
+### Step 2: Install VS Code
 
----
+Download it from [code.visualstudio.com](https://code.visualstudio.com/), then:
 
-## 3. VS Code
+1. Open VS Code.
+2. Open the Extensions panel: `Ctrl+Shift+X` (Windows/Linux) or `Cmd+Shift+X` (macOS).
+3. Search for **Python** (publisher: Microsoft) and install it.
 
-Any editor works. VS Code is used here because the Python extension gives you
-inline tracebacks, a debugger, and notebook support.
+Two settings that save time later:
 
-1. Install [VS Code](https://code.visualstudio.com/).
-2. Install the **Python** extension (Microsoft).
-3. Open the course folder: **File > Open Folder**.
-4. Select the interpreter: `Ctrl+Shift+P`, then **Python: Select Interpreter**,
-   then the one inside `.venv`.
+- **Open the course folder, not a single file:** `File > Open Folder`. Relative
+  paths only work when the folder is the workspace.
+- **Select the interpreter:** `Ctrl+Shift+P` → **Python: Select Interpreter** →
+  choose the one inside `.venv`. Do this after Part 2.
 
-Open a terminal inside VS Code with `` Ctrl+` `` so that the editor and the
-terminal share the same folder and environment.
+### Step 3: Verify both work
 
-### Running a file
+Open the integrated terminal with `` Ctrl+` `` (or **Terminal > New Terminal**) and run:
 
 ```bash
-python hello.py
+python --version
+python -m pip --version
 ```
 
-Two rules that prevent most confusion:
+Two version numbers should print. Note the second command: it reports both the
+pip version and **which interpreter pip belongs to**.
 
-- Run commands from the folder that contains the file, or give the full path.
-  `python hello.py` fails with `can't open file` if you are one directory up.
-- The interpreter that runs the file is the one printed by
-  `python -c "import sys; print(sys.executable)"`. If a package "is installed but
-  cannot be imported", compare that path with where you installed it.
+```bash
+python -c "import sys; print(sys.executable)"
+```
+
+That path is the interpreter that will run every `python file.py` command in this
+terminal. When a package "is installed but cannot be imported", this is the line
+that explains why: you installed it into a different interpreter.
+
+On macOS and Linux, use `python3` and `python3 -m pip` if `python` is not found.
+
+### What is actually happening when you run a file
+
+`python hello.py` does four things:
+
+1. Starts the interpreter.
+2. Parses the source into bytecode, cached in `__pycache__/`.
+3. Executes the bytecode line by line in a virtual machine.
+4. Exits with status code `0` if nothing failed.
+
+Two consequences that matter for the whole course:
+
+- **Errors appear at execution time.** A file can contain a call to a function
+  that does not exist and still start. It fails only when that line runs. This is
+  exactly what happens in Phase 2 when a pipeline is defined correctly but one
+  step was fitted on the wrong data.
+- **Indentation is syntax.** Leading whitespace defines blocks in Python. Four
+  spaces are structural. Mixed tabs and spaces raise `TabError`.
 
 ---
 
-## 4. Virtual environments
+## Part 2: Virtual Environments (`venv`)
 
-### The problem
+### Why a virtual environment is required
 
-Every project needs packages, and packages have versions. If you install
-everything globally, two projects that require different NumPy versions will
-fight, and an OS tool that depends on Python may break when you upgrade a
-package. This is not hypothetical; it is the usual cause of "it worked last
-week".
+Think of it as a separate toolbox for each project.
 
-### The solution
+Your BCI course needs `numpy 2.5.5` and `mne 1.13.2`. Another project on the same
+laptop needs an older NumPy. If everything is installed globally, installing one
+project's requirements breaks the other, and may also break an OS tool that
+depends on Python.
 
-A virtual environment is a folder containing its own Python interpreter
-configuration and its own `site-packages` directory. Packages installed inside
-it are invisible outside it.
+A virtual environment is a folder that contains its own `site-packages`
+directory. Packages installed inside it are invisible outside it. Deleting the
+folder removes every package, cleanly.
+
+### Create it
+
+Open the course folder in VS Code and run:
 
 ```bash
 python -m venv .venv
 ```
 
-The name `.venv` is a convention. The folder contains:
+`.venv` is a convention, not a keyword. The folder contains:
 
 ```text
 .venv/
-├── pyvenv.cfg            records the base interpreter and version
-├── Scripts/              (Windows) python.exe, pip.exe, activate scripts
+├── pyvenv.cfg            records the base interpreter and its version
+├── Scripts/              (Windows) python.exe, pip.exe, activation scripts
 │   └── python.exe
 └── Lib/site-packages/    packages installed into this environment
 ```
 
-On macOS and Linux the folder is `bin/` instead of `Scripts/`, and the interpreter
-is `.venv/bin/python`.
+On macOS and Linux the folder is `bin/` instead of `Scripts/`.
 
-### Activation
+Nothing is installed into it yet. It starts as a private, empty Python.
+
+### Activate it
+
+**Windows (PowerShell):**
 
 ```powershell
-# Windows PowerShell
 .venv\Scripts\Activate.ps1
+```
 
-# Windows cmd
-.venv\Scripts\activate.bat
+*(If PowerShell blocks the script, run this once:
+`Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
+It allows local scripts for your user account only. Alternatively use Command
+Prompt with `.venv\Scripts\activate.bat`.)*
 
-# macOS / Linux
+**macOS / Linux:**
+
+```bash
 source .venv/bin/activate
 ```
 
-Your prompt gains a `(.venv)` prefix. That prefix is the only reliable sign that
-activation worked. To leave the environment: `deactivate`.
+When active, the prompt starts with `(.venv)`:
 
-If PowerShell refuses to run the script with an execution policy error:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```text
+(.venv) PS C:\Users\you\ml-to-bci>
 ```
 
-This allows local scripts for your user account only. It is required because
-`Activate.ps1` is a script, and Windows blocks scripts by default.
+That prefix is the only reliable sign that activation worked. To leave the
+environment, run `deactivate`.
 
-### The rule to remember
+### The two rules
 
-**Never commit `.venv`.** It contains absolute paths and platform-specific
-binaries. It is in `.gitignore`, and rebuilding it takes one command.
+1. **Never commit `.venv`.** It contains absolute paths and platform-specific
+   binaries. It is already in `.gitignore`; rebuilding takes one command.
+2. **Activate before installing or running.** The same `pip install` and
+   `python file.py` commands do different things depending on whether the
+   environment is active.
+
+### Confirming you are inside the environment
+
+```bash
+python -c "import sys; print(sys.prefix == sys.base_prefix)"
+```
+
+`False` means the environment is active. `True` means you are still on the global
+interpreter.
 
 ---
 
-## 5. pip and pinned dependencies
+## Part 3: Installing Packages with `pip`
 
-`pip` installs packages from PyPI. Use it through the interpreter that owns the
-environment:
+`pip` installs packages from PyPI. Always call it through the interpreter:
 
 ```bash
-python -m pip install numpy
-python -m pip list
-python -m pip show numpy
+python -m pip install numpy==2.5.5
 ```
 
-`python -m pip` is preferred over a bare `pip` because it guarantees that the
-package goes into the environment of that exact interpreter. On machines with
-several Python installations, a bare `pip` can belong to a different one. This
-is the most common cause of "I installed it but Python cannot find it".
+Why `python -m pip` and not a bare `pip`? Because a bare `pip` can belong to a
+different Python installation than the `python` you run your files with. On a
+laptop with several interpreters this is the most common cause of "I installed it
+but Python cannot find it". `python -m pip` removes the ambiguity by construction.
 
-### Installing the course dependencies
+### Verify the install
 
 ```bash
-python -m pip install --upgrade pip
+python -m pip show numpy
+python -c "import numpy; print(numpy.__version__)"
+```
+
+Both should report `2.5.5`. The second command is the one that matters: it proves
+that *this* interpreter can import the package, which is what your program will do.
+
+List everything in the environment:
+
+```bash
+python -m pip list
+```
+
+At this point the list contains `numpy` and `pip` only. If it shows twenty
+packages you did not install, the environment is not active and you are looking
+at the global interpreter.
+
+### Why versions are pinned
+
+`==2.5.5` is a pin. It is a promise: this lecture was written against that exact
+version. Without pins, a minor release can change a default and break an example,
+and you would have no way to tell whether the bug is yours or the library's.
+
+The repository pins everything in `requirements.txt`, organised by phase:
+
+```bash
 python -m pip install -r requirements.txt
 ```
 
-`requirements.txt` in this repository is organised by phase, so you can install
-only what the current phase needs. Every line is pinned with `==`. A pin is a
-promise: the code in the lecture was written against that exact version. Without
-pins, a minor release can change a default and break an example, and you would
-have no way to tell whether the bug is yours or the library's.
+For this lecture you need NumPy only. Install the rest when the phase requires
+it; there is no benefit in installing MNE on day one.
 
-### Freezing your own environment
+### Saving your own environment
 
 ```bash
 python -m pip freeze > my_requirements.txt
 ```
 
-Note the difference between the two files. `requirements.txt` is curated and
-commented; `pip freeze` output is a flat snapshot that includes transitive
-dependencies. Both are useful; only the curated file belongs in a repository
-root.
+`pip freeze` writes a flat snapshot including transitive dependencies.
+`requirements.txt` in this repository is curated and commented. Both are useful;
+only the curated file belongs in a repository root.
 
-### PyTorch on a CPU-only machine
+### A note on PyTorch
 
-PyTorch publishes separate wheels for CPU and CUDA. Installing from the default
-index may pull a multi-gigabyte GPU build. From Phase 5, install the CPU build
-from one index:
+From Phase 5 you will install PyTorch. On a CPU-only machine, the default index may
+pull a multi-gigabyte CUDA build. Install from the CPU index instead, and never mix
+indexes in one command:
 
 ```bash
 python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 ```
 
-Do not mix indexes in one command; mixed indexes produce version mismatches
-between `torch`, `torchvision`, and their bundled libraries.
+You do not need this today.
 
 ---
 
-## 6. The first program
+## Part 4: Your First Program
 
-Create `hello.py`:
+Create `hello.py` in the course folder:
 
 ```python
-# hello.py
+import numpy as np
+
 print("Hello, BCI")
-print("Python is running.")
+print("NumPy version:", np.__version__)
 ```
 
 Run it:
@@ -289,57 +316,84 @@ Run it:
 python hello.py
 ```
 
+Expected output:
+
 ```text
 Hello, BCI
-Python is running.
+NumPy version: 2.5.5
 ```
 
-`print` writes its arguments to standard output and appends a newline. The quotes
-are not printed; they mark a string literal.
+If both lines appear, three separate things are confirmed at once: Python runs,
+the working directory is correct, and NumPy is installed inside the active
+environment.
 
-A program that reports its own environment is more useful than a greeting. This
-repository includes `check_env.py`, which prints the interpreter, its path,
-whether a virtual environment is active, and the installed version of every
-course dependency compared against the pin:
+### Line by line
 
-```bash
-python phase-00-python-foundations/lecture-01-setup-and-first-program/check_env.py
-```
+- `import numpy as np` loads the package and binds it to the short name `np`. The
+  short name is a convention, not a rule, but every library in this course uses
+  its conventional alias: `np` for NumPy, `pd` for pandas, `plt` for matplotlib.
+- `np.__version__` reads the version string from the imported package. It reports
+  what is actually loaded, not what you think you installed.
+- `print(...)` writes its arguments to standard output, separated by a space, and
+  appends a newline.
 
-Read the output before continuing. A `MISSING` line means that package is not
-installed in the active environment; a `MISMATCH` line means you have a different
-version than the course was tested with.
+### If it fails
+
+| Message | Meaning | Fix |
+| :--- | :--- | :--- |
+| `ModuleNotFoundError: No module named 'numpy'` | NumPy is not importable by this interpreter | Activate `.venv`, then `python -m pip install numpy==2.5.5` |
+| `python: can't open file 'hello.py'` | Wrong working directory | `cd` into the folder, confirm with `dir` or `ls` |
+| `SyntaxError: invalid syntax` on the `import` line | File saved as `hello.py.txt`, or Unicode quotes pasted from a document | Rename to `.py`; retype the quotes as straight quotes |
+
+The last one is common when code is copied from a PDF or chat: the quotation
+marks look identical but are not ASCII.
 
 ---
 
-## 7. Reading a traceback
+## Part 5: How to Read a Traceback
 
-Break the program on purpose. In `hello.py`, delete the closing quote of the
-first `print` call and run it:
+Every programmer hits errors every day. In Python the report is called a
+traceback. It is structured, and it is written to be read in one direction.
 
-```text
-  File "hello.py", line 4
-    print("Hello, BCI)
-          ^
-SyntaxError: unterminated string literal (detected at line 4)
-```
-
-Four parts, in this order:
-
-1. **File and line** - `hello.py`, line 4.
-2. **The source line** and a caret pointing at the problem. The caret is where
-   Python stopped understanding, which is often one character after the real
-   mistake.
-3. **Exception type** - `SyntaxError`.
-4. **Message** - a description of what went wrong.
-
-### Read from the bottom up
-
-For runtime errors there is a call stack, printed from the outermost call to the
-innermost. The last frame is where the error actually happened, so start there.
+Suppose you introduce a typo:
 
 ```python
-# broken.py
+message = "Hello, BCI"
+print(mesage)
+```
+
+```text
+Traceback (most recent call last):
+  File "hello.py", line 2, in <module>
+    print(mesage)
+          ^^^^^^
+NameError: name 'mesage' is not defined. Did you mean: 'message'?
+```
+
+Four parts:
+
+1. **File and line** — `hello.py`, line 2.
+2. **The source line** with a caret under the exact token. The caret marks where
+   Python stopped understanding, which is sometimes one character past the real
+   mistake.
+3. **Exception type** — `NameError`.
+4. **Message** — what went wrong. Python 3.10+ also suggests the nearest valid
+   name; here the fix is spelled out: `message`.
+
+### The golden rule: read from the bottom up
+
+1. **Read the last line first.** It names the exception and usually the cause.
+   `NameError: name 'mesage' is not defined`.
+2. **Then read the frame above it.** It gives the file and line to open.
+   `File "hello.py", line 2`.
+3. **Then fix that line and run again.** Do not edit random lines hoping the red
+   text disappears.
+
+For nested calls the traceback has several frames, printed from the outermost
+call to the innermost. The innermost frame — the last one — is where the error
+actually happened.
+
+```python
 def compute_bmi(weight, height):
     return weight / (height * hieght)
 
@@ -348,111 +402,106 @@ compute_bmi(70, 1.75)
 
 ```text
 Traceback (most recent call last):
-  File "broken.py", line 5, in <module>
+  File "broken.py", line 4, in <module>
     compute_bmi(70, 1.75)
-  File "broken.py", line 3, in compute_bmi
+  File "broken.py", line 2, in compute_bmi
     return weight / (height * hieght)
                            ^^^^^^
-NameError: name 'hieght' is not defined
+NameError: name 'hieght' is not defined. Did you mean: 'height'?
 ```
 
-Reading order:
+Line 4 is not the bug; it is the path you took to reach the bug. Line 2 is the
+bug, and the caret is under the misspelled name.
 
-1. **Last line:** `NameError`. A name is used that was never assigned in that
-   scope. The message names it: `hieght`.
-2. **Frame above it:** the failing line is line 3 inside `compute_bmi`, and the
-   caret sits under the misspelled name.
-3. **Frame above that:** line 5 called `compute_bmi`. That call is not the bug;
-   it is the path you took to reach the bug.
+### Errors you will meet in Phase 0
 
-The fix is a spelling change: `height * height`.
-
-### The exception types you will meet in Phase 0
-
-| Exception | Meaning | Typical cause |
+| Error type | What it usually means | Typical cause |
 | :--- | :--- | :--- |
 | `SyntaxError` | The file could not be parsed | Missing quote, bracket, or colon |
-| `IndentationError` | A block is indented incorrectly | Body not indented; unexpected indent |
+| `IndentationError` | A block is indented incorrectly | Body not indented, or an unexpected indent |
 | `TabError` | Tabs and spaces mixed in one block | Editor not set to insert spaces |
-| `NameError` | A name is undefined | Typo, or the variable is assigned later |
-| `TypeError` | An operation got the wrong type | `"3" + 3`, calling a non-function |
-| `ValueError` | The right type, impossible value | `int("hello")` |
-| `IndexError` | Index outside the sequence | `items[10]` on a 3-item list |
+| `NameError` | A name is undefined | Typo, or used before it was assigned |
+| `TypeError` | Operation got the wrong type | `"3" + 3`, or calling a non-function |
+| `ValueError` | Right type, impossible value | `int("seventy")` |
+| `IndexError` | Index outside the sequence | `items[10]` on a three-item list |
 | `KeyError` | Dictionary key absent | `d["missing"]` instead of `d.get(...)` |
 | `AttributeError` | Object has no such attribute | `.shap` instead of `.shape` in Phase 1 |
-| `ModuleNotFoundError` | Package is not importable | Not installed, or wrong interpreter |
+| `ModuleNotFoundError` | Package is not importable | Not installed, or installed in another interpreter |
 
 `ModuleNotFoundError` deserves a note. It almost never means "install it again";
-it usually means "you installed it somewhere else". Check `sys.executable` first.
+it usually means "you installed it somewhere else". Check
+`python -c "import sys; print(sys.executable)"` before reinstalling anything.
 
 ---
 
-## 8. Setup problems and their fixes
+## Part 6: Setup problems and their fixes
+
+Keep this table. You will need it in Phase 3, when a 500 MB dataset download
+fails and the error looks unrelated to the cause.
 
 | Symptom | Cause | Fix |
 | :--- | :--- | :--- |
-| `python` opens the Microsoft Store | Windows stub, no Python installed | Install from python.org, tick "Add to PATH", reopen terminal |
+| `python` opens the Microsoft Store | Windows stub, no Python installed | Install from python.org, tick "Add to PATH", reopen the terminal |
 | `'python' is not recognized` | Not on PATH | Reinstall with the PATH option, or use `py` |
-| `pip` is not recognized | `pip` not on PATH | Use `python -m pip` |
+| `'pip' is not recognized` | pip not on PATH | Use `python -m pip` |
 | `Activate.ps1 cannot be loaded` | PowerShell execution policy | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
-| File saved as `hello.py.txt` | Notepad appends `.txt` | Set "Save as type" to All Files, or use VS Code |
-| `IndentationError: unexpected indent` | Mixed tabs and spaces | Configure the editor to insert 4 spaces |
-| `No module named numpy` after install | Different interpreter | Compare `python -c "import sys; print(sys.executable)"` with the install target |
-| `python: can't open file 'hello.py'` | Wrong working directory | `cd` into the file's folder, check with `dir` / `ls` |
-| Package install crawls or fills the disk | GPU build of PyTorch | Install from the CPU index shown above |
+| File saved as `hello.py.txt` | Editor appended `.txt` | Set "Save as type" to All Files, or use VS Code |
+| `No matching distribution found for numpy==2.5.5` | Python older than 3.12 | Install Python 3.12 or newer, recreate `.venv` |
+| `No module named numpy` after installing | Wrong interpreter | Compare `sys.executable` with the install target |
+| `IndentationError` on code that looks fine | Tabs mixed with spaces | Configure the editor to insert 4 spaces |
+| Package install fills the disk | GPU build of PyTorch | Install from the CPU index in Part 3 |
+| `(.venv)` disappears after reopening VS Code | New terminals are not activated | Reactivate, or set the interpreter in VS Code |
 
 ---
 
-## 9. Checkpoint
+## Completion checklist
 
-You are done with this lecture when all of the following are true:
+Before moving to **L0.2 (Variables, Types and Operators)**, confirm all of these:
 
-```text
-[ ] python --version prints 3.12 or newer
-[ ] The (.venv) prefix appears in the terminal prompt
-[ ] python -m pip list shows numpy
-[ ] python hello.py prints two lines and exits without an error
-[ ] check_env.py reports the interpreter, the active environment, and package status
-[ ] You can explain a NameError by pointing at the frame where it was raised
-[ ] .venv is not showing as untracked in git status
-```
+- [ ] `python --version` prints 3.12 or newer.
+- [ ] `(.venv)` appears in the terminal prompt, and
+      `python -c "import sys; print(sys.prefix == sys.base_prefix)"` prints `False`.
+- [ ] `python -m pip show numpy` reports `2.5.5`.
+- [ ] `python hello.py` prints `Hello, BCI` and `NumPy version: 2.5.5`.
+- [ ] You intentionally introduced a typo in `hello.py`, read the traceback from
+      the bottom up, and fixed it.
+- [ ] `git status` does not list `.venv` or `__pycache__`.
 
-If an item fails, fix it now. Every later lecture assumes this checkpoint.
+If any item fails, fix it now. Every later lecture assumes this checkpoint.
 
 ---
 
-## 10. Exercises
+## Exercises
 
-Open `exercises.py` in this folder. It contains five short tasks and a checker:
+The folder for this lecture contains `exercises.py` with five short tasks and a
+checker:
 
 ```bash
 python exercises.py
 ```
 
-Rules: complete the function bodies, do not change the checker. When all tasks
-pass, the file prints a single summary line.
+Complete the function bodies; do not edit the checker. When all five pass, the
+file prints a completion line. The tasks cover the interpreter, output formatting,
+the correct pip command, the installed NumPy version, and naming an error
+correctly.
 
-Then do these two, which have no automatic check:
+Two exercises have no automatic check:
 
-1. Break `hello.py` three ways - remove a closing quote, misspell `print`, and
-   indent the first line. Run after each change. Write down the exception type
-   for each, in your own words, before fixing it.
-2. Run `python -m pip install six`, confirm it appears in `python -m pip list`,
-   then remove it with `python -m pip uninstall six`. Confirm it is gone. This
-   is how you will debug missing dependencies in Phase 3.
+1. **Break it on purpose.** In `hello.py`, remove a closing quote, then misspell
+   `print`, then indent the first line. Run after each change. Write down the
+   exception type for each in your own words before fixing it. This is the fastest
+   way to make tracebacks familiar.
+2. **Install and remove.** Run `python -m pip install six`, confirm it appears in
+   `python -m pip list`, uninstall it with `python -m pip uninstall six`, and
+   confirm it is gone. This is how you will debug missing dependencies in Phase 3.
 
 ---
 
-## 11. What comes next
+## What comes next
 
-Lecture 2 works entirely inside a single file: variables, the five basic types,
-operators, and f-strings. The output is a small BMI calculator. Nothing to
-install, no new tools.
+L0.2 stays inside a single file: variables, the five basic types, operators, and
+f-strings. The output is a small BMI calculator. Nothing to install, no new tools.
 
-Before you move on, make sure `git status` in this repository does not list
-`.venv` or `__pycache__`. If it does, `.gitignore` is missing or the files were
-already added with `git add -f`. Undo it with:
-
-```bash
-git rm -r --cached .venv
-```
+Keep `hello.py` — you will break it again in Phase 1 to demonstrate views and
+copies, and the same three-line file will be your sanity check whenever a new
+environment feels wrong.

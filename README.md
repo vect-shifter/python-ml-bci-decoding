@@ -6,9 +6,22 @@ learning, cross-session drift, and the 2026 research frontier.
 
 **43 lectures (~102 hours) across 7 phases. CPU only. 8 GB RAM is enough.**
 
-Everything here is written to be executed, not just read. Each lecture ends with a
-concrete output (a plot, a measured number, or a saved file), and each phase ends
-with a project that is graded against a pass criterion.
+## Start here
+
+**What this is.** A public course repository: 43 lectures in 7 phases, from the
+first line of Python to EEG decoding with classical and deep models. Every lecture
+has notes, runnable code, and exercises. Every phase ends with a project.
+
+**Why it exists.** Most EEG material is either a paper or a notebook with no
+explanation. Neither teaches the two things that decide whether a BCI result is
+real: leakage and cross-session drift. This course is built around those failure
+modes, with measured numbers instead of warnings.
+
+**What you get.** If you finish the lectures and the projects you can load a
+public EEG dataset, build a motor-imagery decoder, correct for session drift,
+compare a classical pipeline against EEGNet on identical splits, and report the
+result with error bars. That is the level at which a student can join a lab or
+write a first paper.
 
 ---
 

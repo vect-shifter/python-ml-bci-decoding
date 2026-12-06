@@ -4,27 +4,43 @@
 
 **Topics:** Variables as labels, `int` / `float` / `str` / `bool` / `None`, arithmetic and comparison operators, f-strings
 **Expected output:** a working `bmi_calculator.py` and five solved exercises in `exercises.py`
-**Requires:** [L0.1](../lecture-01-setup-and-first-program/notes.md) — a working `.venv`
 
----
+## What this lecture is
 
-## Why this lecture exists
+The first lecture that is actually about Python code. Four things: values, the
+names you give them, the operations you perform on them, and the text you print.
+The output is a BMI calculator that reads two numbers from the keyboard and prints
+a formatted result.
 
-Every program, including the deep models in Phase 5, is built from four things:
-values, names for those values, operations on them, and output. This lecture
-covers all four.
+**Requires:** [L0.1](../lecture-01-setup-and-first-program/notes.md) and a working
+`.venv`.
 
-Two ideas here cause most of the bugs beginners carry into machine learning:
+## Why we do it now
 
-1. **`=` is not `==`.** One assigns, the other compares. In Phase 2 you will
-   write `y = labels` and `if accuracy == 1.0:` in the same file.
-2. **A variable is a label, not a box that contains a copy.** When you write
-   `b = a`, both names point at the same object. That distinction becomes a real
-   bug in Phase 1, when slicing an array returns a view of the same memory rather
-   than a copy.
+Every program in this course is built from these four things, including the EEGNet
+training loop in Phase 5. Two habits are formed here, and both turn into real bugs
+later if they are skipped:
 
-By the end you will have written a BMI calculator that reads input, converts it,
-computes, formats, and prints — the same sequence every later script follows.
+1. **`=` assigns, `==` compares.** In Phase 2 you will write `y = labels` and
+   `if accuracy == 1.0:` in the same file.
+2. **A variable is a name pointing at an object, not a box holding a copy.** When
+   you write `b = a`, both names point at the same object. In Phase 1, slicing an
+   array returns a view of the same memory, and editing it silently changes the
+   original.
+
+## What you can do after this lecture
+
+- Read a simple Python expression and predict its value and its type.
+- Explain why `7 / 2`, `7 // 2` and `7 % 2` give different answers.
+- Format numbers in output with f-strings, including decimals and percentages.
+- Write a script that reads input, converts it, computes, and prints.
+- Spot a type error before running the file.
+
+## Where it leads
+
+L0.3 puts many values into lists, tuples and dictionaries, and the output becomes
+an EEG metadata structure: subjects, sessions, channels, trial counts. That is the
+shape of the data MNE gives you in Phase 3.
 
 ---
 
@@ -32,9 +48,9 @@ computes, formats, and prints — the same sequence every later script follows.
 
 A computer has three parts that matter for programming:
 
-1. **Memory** — a long row of numbered slots that hold values.
-2. **An arithmetic unit** — addition, subtraction, comparison.
-3. **Control flow** — the ability to choose which instruction runs next.
+1. **Memory:** a long row of numbered slots that hold values.
+2. **An arithmetic unit:** addition, subtraction, comparison.
+3. **Control flow:** the ability to choose which instruction runs next.
 
 Python is notation for instructing those three things. The machine does not
 understand your intention; it executes a sequence of operations very quickly. A
@@ -105,7 +121,7 @@ object, produces a new one, and only then is `x` rebound.
 | :--- | :--- | :--- |
 | Letters, digits, underscore only | `trial_count` | `trial-count` (parsed as subtraction) |
 | Cannot start with a digit | `ch2` | `2ch` |
-| Case sensitive | `Bmi` and `bmi` differ | — |
+| Case sensitive | `Bmi` and `bmi` differ | n/a |
 | Cannot be a keyword | `total` | `class`, `for`, `None` |
 
 Convention: `snake_case` for variables and functions, `UPPER_CASE` for constants
@@ -357,7 +373,7 @@ If a formatted string prints `{bmi}` instead of a number, the `f` is missing.
 
 ---
 
-## Part 6: Lecture output — the BMI calculator
+## Part 6: Lecture output: the BMI calculator
 
 Create `bmi_calculator.py`:
 
@@ -485,8 +501,8 @@ Two more with no automatic check:
 ## Part 10: What comes next
 
 L0.3 introduces the three containers that hold many values at once: lists,
-tuples, and dictionaries. The output is an EEG metadata structure — subjects,
-sessions, channel names, trial counts — which is the shape of data you will load
+tuples, and dictionaries. The output is an EEG metadata structure (subjects,
+sessions, channel names, trial counts), which is the shape of data you will load
 from MNE in Phase 3.
 
 Keep `bmi_calculator.py`. In L0.4 you will add branching to it so that it prints a

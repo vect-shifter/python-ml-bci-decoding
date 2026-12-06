@@ -6,24 +6,44 @@
 **Expected output:** `hello.py` running in VS Code, printing the NumPy version from inside an isolated `.venv`
 **Next:** [L0.2 Variables, types and operators](../lecture-02-variables-and-types/notes.md)
 
-**Before you start:** nothing. This is the first lecture. If you already have Python
-installed, still read Parts 1 and 2 — the version check and the environment check
+## What this lecture is
+
+A setup lecture. There is no algorithm here and nothing to memorise. You install
+Python, install an editor, create a private environment for the course, and run
+one short file that prints the NumPy version it can see. The rest of the lecture
+is about reading error messages, because that is the skill you will use every day
+from here on.
+
+**Before you start:** nothing. This is the first lecture. If Python is already
+installed, still read Parts 1 and 2. The version check and the environment check
 are where most problems begin.
 
----
+## Why we start here
 
-## Why this lecture exists
+Nothing later can run until this works. Phase 3 downloads an 80 MB EEG dataset and
+filters it; Phase 5 trains a network on it. Both fail immediately if the wrong
+Python is active, if a package is missing, or if the file path is wrong. Those
+failures are not interesting, and they are hard to diagnose when you do not know
+which interpreter is running your code.
 
-Every later phase assumes three things: you can run a file, you can install a
-package into the right place, and you can read the error when something fails.
+The same applies to error messages. Someone who reads a traceback fixes a missing
+package in a minute. Someone who guesses reinstalls Python three times and still
+fails.
 
-The third one is the real skill. Beginners do not quit because programming is
-hard; they quit because a red block of text looks like a wall. A traceback is not
-a wall. It is a report that names the file, the line, the operation, and the kind
-of mistake. Read it in the right order and you are already debugging.
+## What you can do after this lecture
 
-By the end of this lecture you will have a working installation, one program that
-proves NumPy is importable, and a repeatable way to diagnose setup failures.
+- Run a Python file and say what the interpreter did with it.
+- Tell, in one command, which interpreter and environment your terminal is using.
+- Install a pinned package into the right place, and prove that it imports.
+- Read a traceback from the bottom up and name the file, the line, and the error.
+- Recognise the setup failures that account for almost every "it does not work"
+  message in this course.
+
+## What it unlocks
+
+Every later lecture. Phase 1 opens with `import numpy as np`, Phase 3 opens by
+loading a dataset with MNE, and both assume the checkpoint at the end of this
+lecture is true.
 
 ---
 
@@ -45,10 +65,10 @@ Download the installer from [python.org/downloads](https://www.python.org/downlo
 You need **Python 3.12 or newer**. This is a hard requirement, not a preference:
 this course pins `numpy==2.5.5` and `scipy==1.18.1`, and both packages declare
 `requires-python >= 3.12`. On Python 3.11, `pip install numpy==2.5.5` fails with
-"No matching distribution found" — the wheel simply does not exist for that
+"No matching distribution found", because the wheel does not exist for that
 interpreter.
 
-**Windows — the critical step:** on the first installer screen, tick
+**Windows, the critical step:** on the first installer screen, tick
 **"Add python.exe to PATH"** before clicking Install. If you skip it, every later
 command fails with `'python' is not recognized`.
 
@@ -373,12 +393,12 @@ NameError: name 'mesage' is not defined. Did you mean: 'message'?
 
 Four parts:
 
-1. **File and line** — `hello.py`, line 2.
+1. **File and line:** `hello.py`, line 2.
 2. **The source line** with a caret under the exact token. The caret marks where
    Python stopped understanding, which is sometimes one character past the real
    mistake.
-3. **Exception type** — `NameError`.
-4. **Message** — what went wrong. Python 3.10+ also suggests the nearest valid
+3. **Exception type:** `NameError`.
+4. **Message:** what went wrong. Python 3.10+ also suggests the nearest valid
    name; here the fix is spelled out: `message`.
 
 ### The golden rule: read from the bottom up
@@ -391,7 +411,7 @@ Four parts:
    text disappears.
 
 For nested calls the traceback has several frames, printed from the outermost
-call to the innermost. The innermost frame — the last one — is where the error
+call to the innermost. The innermost frame, the last one, is where the error
 actually happened.
 
 ```python
@@ -504,6 +524,6 @@ L0.2 stays inside a single file: variables, the five basic types, operators, and
 f-strings. The output is a small BMI calculator, with nothing to install:
 [L0.2 Variables, types and operators](../lecture-02-variables-and-types/notes.md).
 
-Keep `hello.py` — you will break it again in Phase 1 to demonstrate views and
+Keep `hello.py`. You will break it again in Phase 1 to demonstrate views and
 copies, and the same three-line file will be your sanity check whenever a new
 environment feels wrong.

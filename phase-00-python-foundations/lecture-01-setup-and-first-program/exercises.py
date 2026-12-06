@@ -56,7 +56,7 @@ def task_3_pip_command():
 def task_4_numpy_version():
     """Return the version of NumPy that is importable right now.
 
-    Expected shape: a string such as "2.5.5" — the version this course pins.
+    Expected shape: a string such as "2.5.5", the version this course pins.
     Hint: import numpy inside this function and read its __version__ attribute.
     If the import fails, the traceback is part of the exercise.
     """

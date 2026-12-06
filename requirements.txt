@@ -1,0 +1,44 @@
+# Dependencies for Python -> Machine Learning -> BCI Decoding
+#
+# Python 3.12 or newer is required: NumPy 2.5 and SciPy 1.18 declare
+# requires-python >= 3.12.
+#
+# Install everything:      python -m pip install -r requirements.txt
+# Install one phase only:  see the section headers below
+#
+# Every pin was checked against PyPI on 6 December 2026.
+
+# ---------------------------------------------------------------- Phase 0-1
+# Core scientific stack. Enough for all of Phase 0 and Phase 1.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+matplotlib==3.11.2
+
+# Notebook support. The lectures use .py files, the projects use notebooks.
+jupyterlab==4.6.7
+ipykernel==7.4.0
+
+# ------------------------------------------------------------------ Phase 2
+# Classical machine learning. scikit-learn is imported as `sklearn`.
+scikit-learn==1.9.1
+
+# ------------------------------------------------------------------ Phase 3-4
+# EEG handling, benchmarking, and Riemannian geometry.
+mne==1.13.2
+moabb==1.7.2
+pyriemann==0.12
+# MOABB writes benchmark results as HDF5, which pandas cannot open.
+h5py==3.16.0
+
+# ------------------------------------------------------------------ Phase 5-6
+# Deep learning. On a CPU-only machine install torch from the CPU index first,
+# otherwise pip may pull a multi-gigabyte CUDA build:
+#   python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+braindecode==2.1.0
+
+# --------------------------------------------------------- Optional, later
+# Only needed for the lectures named in the comment.
+# umap-learn==0.6.0    # L2.8 t-SNE and UMAP
+# shap==0.54.1         # L6.4 interpretability

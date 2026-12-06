@@ -1,0 +1,85 @@
+# ------------------------------------------------------------------ Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# -------------------------------------------------------- Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ---------------------------------------------------------- Test and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+
+# ------------------------------------------------------------------ Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+.bash_history
+jupyter_execute/
+
+# --------------------------------------------------------- EEG data and results
+# Datasets are downloaded by MNE/MOABB into ~/mne_data and must never be
+# committed. A single recording is tens to hundreds of megabytes.
+data/
+datasets/
+mne_data/
+raw/
+derivatives/
+results/
+outputs/
+*.edf
+*.bdf
+*.gdf
+*.cnt
+*.set
+*.fdt
+*.fif
+*.fif.gz
+*.h5
+*.hdf5
+*.mat
+*.npy
+*.npz
+*.pkl
+*.joblib
+
+# ------------------------------------------------------------- Secrets and logs
+.env
+.env.*
+*.log
+
+# ------------------------------------------------------------- OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

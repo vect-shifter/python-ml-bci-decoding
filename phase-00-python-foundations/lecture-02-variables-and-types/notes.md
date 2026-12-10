@@ -40,7 +40,8 @@ later if they are skipped:
 
 L0.3 puts many values into lists, tuples and dictionaries, and the output becomes
 an EEG metadata structure: subjects, sessions, channels, trial counts. That is the
-shape of the data MNE gives you in Phase 3.
+shape of the data MNE gives you in Phase 3:
+[L0.3 Lists, tuples and dictionaries](../lecture-03-lists-tuples-dicts/notes.md).
 
 ---
 
@@ -503,7 +504,8 @@ Two more with no automatic check:
 L0.3 introduces the three containers that hold many values at once: lists,
 tuples, and dictionaries. The output is an EEG metadata structure (subjects,
 sessions, channel names, trial counts), which is the shape of data you will load
-from MNE in Phase 3.
+from MNE in Phase 3:
+[L0.3 Lists, tuples and dictionaries](../lecture-03-lists-tuples-dicts/notes.md).
 
 Keep `bmi_calculator.py`. In L0.4 you will add branching to it so that it prints a
 category instead of a bare boolean, and in L0.5 you will move the calculation into

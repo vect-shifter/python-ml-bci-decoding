@@ -90,7 +90,7 @@ curriculum, not an afterthought. A single-seed result is treated as an anecdote.
 
 | Phase | Topic | Lectures | Hours | Status |
 | :--- | :--- | :---: | :---: | :--- |
-| 0 | [Python Foundations](#phase-0-python-foundations) | 5 | ~10 | In progress |
+| 0 | [Python Foundations](#phase-0-python-foundations) | 5 | ~10 | Complete |
 | 1 | [NumPy and Scientific Python](#phase-1-numpy-and-scientific-python) | 5 | ~10 | Upcoming |
 | 2 | [Machine Learning Foundations](#phase-2-machine-learning-foundations) | 8 | ~18 | Upcoming |
 | 3 | [EEG Signal Processing](#phase-3-eeg-signal-processing) | 7 | ~16 | Upcoming |
@@ -113,11 +113,32 @@ python-ml-bci-decoding/
 │   └── what-is-bci.md        field primer for beginners, no code
 ├── phase-00-python-foundations/
 │   ├── README.md
-│   └── lecture-01-setup-and-first-program/
-│       ├── notes.md          lecture notes, in order
-│       ├── hello.py          the first program
-│       ├── check_env.py      verifies your environment
-│       └── exercises.py      practice tasks for this lecture
+│   ├── lecture-01-setup-and-first-program/
+│   │   ├── notes.md          lecture notes, in order
+│   │   ├── hello.py          the first program
+│   │   ├── check_env.py      verifies your environment
+│   │   └── exercises.py      practice tasks for this lecture
+│   ├── lecture-02-variables-and-types/
+│   │   ├── notes.md
+│   │   ├── bmi_calculator.py
+│   │   └── exercises.py
+│   ├── lecture-03-lists-tuples-dicts/
+│   │   ├── notes.md
+│   │   ├── eeg_metadata.py
+│   │   └── exercises.py
+│   ├── lecture-04-loops-and-conditions/
+│   │   ├── notes.md
+│   │   ├── fizzbuzz_filter.py
+│   │   └── exercises.py
+│   ├── lecture-05-functions-and-modules/
+│   │   ├── notes.md
+│   │   ├── utils.py
+│   │   ├── main.py
+│   │   └── exercises.py
+│   └── project-eeg-trial-organizer/
+│       ├── README.md
+│       ├── eeg_trial_organizer.py
+│       └── check_project.py
 └── phase-01-numpy-scientific/        (next)
 ```
 
@@ -185,13 +206,21 @@ python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl
 | :--- | :--- | :--- |
 | L0.1 | [Setup and first program](phase-00-python-foundations/lecture-01-setup-and-first-program/notes.md) | Interpreter, install, VS Code, virtual environments, `pip`, reading tracebacks. Output: a program printing the NumPy version from inside `.venv`. |
 | L0.2 | [Variables, types and operators](phase-00-python-foundations/lecture-02-variables-and-types/notes.md) | Variables as labels, `int`/`float`/`str`/`bool`/`None`, arithmetic and comparison operators, f-strings. Output: BMI calculator. |
-| L0.3 | Lists, tuples, dicts | 0-based indexing, slicing, mutability, `.get()` versus `[]`. Output: EEG metadata structure. |
-| L0.4 | Loops and conditions | `if`/`elif`/`else`, `for`/`while`, indentation, `enumerate`, `zip`. Output: FizzBuzz and a data filter. |
-| L0.5 | Functions and modules | `def`, `return` versus `print`, scope, imports, writing your own module. Output: reusable `utils.py`. |
+| L0.3 | [Lists, tuples and dictionaries](phase-00-python-foundations/lecture-03-lists-tuples-dicts/notes.md) | 0-based and negative indexing, slicing, mutability, tuples, dictionaries, `.get()` versus `[]`. Output: `eeg_metadata.py` and 10 checker cases. |
+| L0.4 | [Loops and conditions](phase-00-python-foundations/lecture-04-loops-and-conditions/notes.md) | `if`/`elif`/`else`, `for`/`while`, indentation, `enumerate`, `zip`. Output: `fizzbuzz_filter.py` and 6 checker cases. |
+| L0.5 | [Functions and modules](phase-00-python-foundations/lecture-05-functions-and-modules/notes.md) | `def`, parameters, `return` versus `print`, scope, imports, writing your own module. Output: `utils.py`, `main.py` and 8 checker cases. |
 
-**Project: EEG Trial Organizer.** A pure-Python structure holding 10 subjects
-with 3 sessions each, plus functions to compute average trial counts and rank
-subjects. Tests functions, loops, dictionaries, and indexing. No ML.
+**Project: [EEG Trial Organizer](phase-00-python-foundations/project-eeg-trial-organizer/README.md).**
+A pure-Python structure holding 10 subjects with 3 sessions each, plus functions
+to compute average trial counts, rank subjects, and report on one subject. Tests
+functions, loops, dictionaries, and indexing. No ML. The project ships with a
+starter file and `check_project.py`, which grades eleven criteria.
+
+```bash
+cd phase-00-python-foundations/project-eeg-trial-organizer
+python eeg_trial_organizer.py
+python check_project.py
+```
 
 ## Phase 1: NumPy and Scientific Python
 

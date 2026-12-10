@@ -39,7 +39,7 @@ fails.
 - Recognise the setup failures that account for almost every "it does not work"
   message in this course.
 
-## What it unlocks
+## Where it leads
 
 Every later lecture. Phase 1 opens with `import numpy as np`, Phase 3 opens by
 loading a dataset with MNE, and both assume the checkpoint at the end of this

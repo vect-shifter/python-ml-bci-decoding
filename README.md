@@ -92,8 +92,8 @@ curriculum, not an afterthought. A single-seed result is treated as an anecdote.
 | :--- | :--- | :---: | :---: | :--- |
 | 0 | [Python Foundations](#phase-0-python-foundations) | 5 | ~10 | Complete |
 | 1 | [NumPy and Scientific Python](#phase-1-numpy-and-scientific-python) | 5 | ~10 | Upcoming |
-| 2 | [Machine Learning Foundations](#phase-2-machine-learning-foundations) | 8 | ~18 | Upcoming |
-| 3 | [EEG Signal Processing](#phase-3-eeg-signal-processing) | 7 | ~16 | Upcoming |
+| 2 | [Machine Learning Foundations](#phase-2-machine-learning-foundations) | 8 | ~22 | Complete |
+| 3 | [EEG Signal Processing](#phase-3-eeg-signal-processing) | 7 | ~16 | In progress, 2 of 7 published |
 | 4 | [Classical BCI Decoding](#phase-4-classical-bci-decoding) | 7 | ~18 | Upcoming |
 | 5 | [Deep Learning for EEG](#phase-5-deep-learning-for-eeg) | 6 | ~16 | Upcoming |
 | 6 | [Transfer Learning and Research Frontier](#phase-6-transfer-learning-and-research-frontier) | 5 | ~14 | Upcoming |
@@ -139,7 +139,30 @@ python-ml-bci-decoding/
 │       ├── README.md
 │       ├── eeg_trial_organizer.py
 │       └── check_project.py
-└── phase-01-numpy-scientific/        (next)
+├── phase-01-numpy-scientific/        (next)
+├── phase-02-machine-learning-foundations/
+│   ├── README.md
+│   ├── lecture-01-what-ml-is/
+│   │   ├── notes.md
+│   │   ├── ml_pipeline.py
+│   │   └── exercises.py
+│   ├── ...            lectures 02 to 08, same three files each
+│   └── project-classification-bake-off/
+│       ├── README.md
+│       ├── bake_off.py
+│       ├── leakage_demo.py
+│       ├── report_template.md
+│       └── check_project.py
+└── phase-03-eeg-signal-processing/
+    ├── README.md
+    ├── lecture-01-brain-signals-and-eeg-basics/
+    │   ├── notes.md
+    │   ├── raw_eeg_plot.py
+    │   └── exercises.py
+    └── lecture-02-frequency-bands-and-smr/
+        ├── notes.md
+        ├── erd_topomap.py
+        └── exercises.py
 ```
 
 Each lecture folder is self-contained: notes, runnable code, and exercises.
@@ -239,36 +262,47 @@ class-averaged traces, per-channel variance, and a scalp topomap.
 
 ## Phase 2: Machine Learning Foundations
 
-*8 lectures, ~18 hours. The most important phase.*
+*8 lectures, ~22 hours. The most important phase.*
 
 | ID | Lecture | Topics and output |
 | :--- | :--- | :--- |
-| L2.1 | What machine learning is | Supervised, unsupervised, self-supervised, loss, optimisation, overfitting. Output: an ML pipeline diagram. |
-| L2.2 | The scikit-learn pattern | `fit`/`predict`/`transform`, estimators, scalers, fit-on-train-only. Output: a three-model comparison table. |
-| L2.3 | Linear and logistic regression | Weights, sigmoid, decision boundaries, L1/L2, the `C` parameter. Output: boundary plots for three values of `C`. |
-| L2.4 | Trees, ensembles, SVM | Depth versus overfitting, random forests, boosting, margins, RBF kernel. Output: an overfitting curve. |
-| L2.5 | Evaluation | Train/validation/test, balanced accuracy, ROC/AUC, kappa, `LeaveOneGroupOut`. Output: an honest versus misleading metrics table. |
-| L2.6 | Pipelines and tuning | `make_pipeline`, `ColumnTransformer`, grid and random search, nested CV. Output: a tuned pipeline. |
-| L2.7 | Data leakage | Preprocessing, selection (+15 to +27 pp bias), grouped CV, temporal leakage. Output: a leakage notebook with measured numbers. |
-| L2.8 | Dimensionality reduction | PCA, explained variance, t-SNE and UMAP, LDA. Output: the Phase 2 project. |
+| L2.1 | [What machine learning is](phase-02-machine-learning-foundations/lecture-01-what-ml-is/notes.md) | Supervised, unsupervised, self-supervised, loss, optimisation, overfitting. Output: an ML pipeline you build yourself. |
+| L2.2 | [The scikit-learn pattern](phase-02-machine-learning-foundations/lecture-02-scikit-learn-pattern/notes.md) | `fit`/`predict`/`transform`, estimators, scalers, fit-on-train-only. Output: a three-model comparison table. |
+| L2.3 | [Linear and logistic regression](phase-02-machine-learning-foundations/lecture-03-linear-and-logistic-regression/notes.md) | Weights, sigmoid, decision boundaries, L1/L2, the `C` parameter. Output: boundary plots for three values of `C`. |
+| L2.4 | [Trees, ensembles and SVM](phase-02-machine-learning-foundations/lecture-04-trees-ensembles-svm/notes.md) | Depth versus overfitting, random forests, boosting, margins, RBF kernel. Output: an overfitting curve. |
+| L2.5 | [Evaluation](phase-02-machine-learning-foundations/lecture-05-evaluation/notes.md) | Train/validation/test, balanced accuracy, ROC/AUC, kappa, `LeaveOneGroupOut`. Output: an honest versus misleading metrics table. |
+| L2.6 | [Pipelines and tuning](phase-02-machine-learning-foundations/lecture-06-pipelines-and-tuning/notes.md) | `make_pipeline`, `ColumnTransformer`, grid and random search, nested CV. Output: a tuned pipeline with an honest score. |
+| L2.7 | [Data leakage](phase-02-machine-learning-foundations/lecture-07-data-leakage/notes.md) | Preprocessing, selection leak (+37.5 pp measured), grouped CV, temporal leakage. Output: a leakage demo with real numbers. |
+| L2.8 | [Dimensionality reduction](phase-02-machine-learning-foundations/lecture-08-dimensionality-reduction/notes.md) | PCA, explained variance, LDA, t-SNE and UMAP. Output: a variance curve and a supervised projection. |
 
-**Project: Classification Bake-Off.** Four or more models inside pipelines,
-scored with nested cross-validation, plus a two-page report and a leakage demo.
-The leakage demo is required to pass.
+**Project: [Classification Bake-Off](phase-02-machine-learning-foundations/project-classification-bake-off/README.md).**
+Five entries, four model families plus a dummy baseline, each inside a leak-free
+pipeline and scored with nested cross-validation. Includes a required leakage
+demonstration and a two page report. `check_project.py` grades sixteen criteria.
+
+```bash
+cd phase-02-machine-learning-foundations/project-classification-bake-off
+python bake_off.py
+python leakage_demo.py
+python check_project.py
+```
 
 ## Phase 3: EEG Signal Processing
 
-*7 lectures, ~16 hours.*
+*7 lectures, ~16 hours. 2 published so far.*
 
 | ID | Lecture | Topics and output |
 | :--- | :--- | :--- |
-| L3.1 | Brain signals and EEG basics | Neurons, the 10-20 system, Nyquist, montages, MNE `Info`. Output: a raw EEG plot and channel list. |
-| L3.2 | Frequency bands and sensorimotor rhythm | Delta through gamma, mu rhythm, ERD/ERS, P300, SSVEP. Output: an ERD topomap. |
-| L3.3 | Digital filtering | FIR versus IIR, 4-40 Hz band-pass, 50/60 Hz notch, zero-phase filtering. Output: before/after spectra. |
+| L3.1 | [Brain signals and EEG basics](phase-03-eeg-signal-processing/lecture-01-brain-signals-and-eeg-basics/notes.md) | Neurons, the 10-20 system, Nyquist, montages, MNE `Info` and `RawArray`. Output: a six-channel trace and a layout. |
+| L3.2 | [Frequency bands and sensorimotor rhythm](phase-03-eeg-signal-processing/lecture-02-frequency-bands-and-smr/notes.md) | Delta through gamma, mu rhythm, ERD/ERS, the contralateral rule, Welch band power, P300, SSVEP. Output: an ERD topomap. |
+| L3.3 | Digital filtering | FIR versus IIR, the 4 to 40 Hz band-pass, 50/60 Hz notch, zero-phase filtering. Output: before and after spectra. |
 | L3.4 | Artifacts, ICA, temporal leakage | EOG/EMG/ECG removal, train-only ICA, filter edge effects. Output: ICA components and an edge-effect demo. |
 | L3.5 | Epoching and the MNE workflow | Events, `mne.Epochs`, baseline correction, rejection, ERPs. Output: clean epochs and ERP plots. |
 | L3.6 | EEG feature extraction | Band power, covariance matrices, Hjorth parameters, wavelets, CSP preview. Output: covariance heatmaps. |
 | L3.7 | Covariance in depth | Symmetry, positive semi-definiteness, Ledoit-Wolf shrinkage, whitening. Output: the Phase 3 project. |
+
+Lectures 3.3 to 3.7 are being written and are not linked yet. Their titles and
+outputs above are the plan, not published files.
 
 **Project: EEG Preprocessing Pipeline.** A reusable module:
 `raw -> 4-40 Hz band-pass -> 50 Hz notch -> train-only ICA -> epoching -> shrinkage covariance`,

@@ -70,6 +70,16 @@ outputs/
 *.pkl
 *.joblib
 
+# ----------------------------------------------------------- Generated figures
+# Lecture scripts save their figures next to themselves. They are reproducible
+# from the code, so they stay out of the repository.
+decision_boundaries.png
+overfitting_curve.png
+pca_variance.png
+channels_layout.png
+raw_eeg_plot.png
+erd_topomap.png
+
 # ------------------------------------------------------------- Secrets and logs
 .env
 .env.*

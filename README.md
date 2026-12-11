@@ -91,9 +91,9 @@ curriculum, not an afterthought. A single-seed result is treated as an anecdote.
 | Phase | Topic | Lectures | Hours | Status |
 | :--- | :--- | :---: | :---: | :--- |
 | 0 | [Python Foundations](#phase-0-python-foundations) | 5 | ~10 | Complete |
-| 1 | [NumPy and Scientific Python](#phase-1-numpy-and-scientific-python) | 5 | ~10 | Upcoming |
+| 1 | [NumPy and Scientific Python](#phase-1-numpy-and-scientific-python) | 5 | ~10 | Complete |
 | 2 | [Machine Learning Foundations](#phase-2-machine-learning-foundations) | 8 | ~22 | Complete |
-| 3 | [EEG Signal Processing](#phase-3-eeg-signal-processing) | 7 | ~16 | In progress, 2 of 7 published |
+| 3 | [EEG Signal Processing](#phase-3-eeg-signal-processing) | 7 | ~16 | In progress, 4 of 7 published |
 | 4 | [Classical BCI Decoding](#phase-4-classical-bci-decoding) | 7 | ~18 | Upcoming |
 | 5 | [Deep Learning for EEG](#phase-5-deep-learning-for-eeg) | 6 | ~16 | Upcoming |
 | 6 | [Transfer Learning and Research Frontier](#phase-6-transfer-learning-and-research-frontier) | 5 | ~14 | Upcoming |
@@ -184,10 +184,16 @@ python-ml-bci-decoding/
     │   ├── notes.md
     │   ├── raw_eeg_plot.py
     │   └── exercises.py
-    └── lecture-02-frequency-bands-and-smr/
-        ├── notes.md
-        ├── erd_topomap.py
-        └── exercises.py
+    ├── lecture-02-frequency-bands-and-smr/
+    │   ├── notes.md
+    │   ├── erd_topomap.py
+    │   └── exercises.py
+    ├── lecture-03-digital-filtering/
+    │   ├── notes.md
+    │   ├── filter_before_after.py
+    │   └── exercises.py
+    └── lecture-04-artifacts-ica-and-temporal-leakage/
+        └── ica_and_edge_demo.py
 ```
 
 Each lecture folder is self-contained: notes, runnable code, and exercises.

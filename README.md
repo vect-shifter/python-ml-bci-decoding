@@ -139,7 +139,32 @@ python-ml-bci-decoding/
 │       ├── README.md
 │       ├── eeg_trial_organizer.py
 │       └── check_project.py
-├── phase-01-numpy-scientific/        (next)
+├── phase-01-numpy-scientific/
+│   ├── README.md
+│   ├── lecture-01-numpy-arrays-vs-lists/
+│   │   ├── notes.md
+│   │   ├── numpy_benchmark.py
+│   │   └── exercises.py
+│   ├── lecture-02-indexing-slicing-and-copies/
+│   │   ├── notes.md
+│   │   ├── view_vs_copy_examples.py
+│   │   └── exercises.py
+│   ├── lecture-03-broadcasting/
+│   │   ├── notes.md
+│   │   ├── normalize_loop_free.py
+│   │   └── exercises.py
+│   ├── lecture-04-axes-reductions-and-reshaping/
+│   │   ├── notes.md
+│   │   ├── eeg_shape_playground.py
+│   │   └── exercises.py
+│   ├── lecture-05-matplotlib-and-pandas/
+│   │   ├── notes.md
+│   │   ├── plots_and_csv.py
+│   │   └── exercises.py
+│   └── project-eeg-data-explorer/
+│       ├── README.md
+│       ├── explorer.py
+│       └── check_project.py
 ├── phase-02-machine-learning-foundations/
 │   ├── README.md
 │   ├── lecture-01-what-ml-is/
@@ -251,14 +276,21 @@ python check_project.py
 
 | ID | Lecture | Topics and output |
 | :--- | :--- | :--- |
-| L1.1 | NumPy arrays versus lists | Contiguous memory, `dtype`, vectorisation, measured speed and memory. Output: a benchmark table you measured yourself. |
-| L1.2 | Indexing, slicing, view versus copy | 2D slicing, views and copies (`b.base is a`), when `.copy()` is mandatory. Output: six worked view/copy examples. |
-| L1.3 | Broadcasting | The three rules, `reshape(-1, 1)`, loop-free normalisation. Output: a normalisation function. |
-| L1.4 | Axes, reductions, reshaping | `axis=0/1`, `keepdims`, the 3D EEG shape `(trials, channels, time)`. Output: an EEG shape playground. |
-| L1.5 | Matplotlib and pandas basics | Object-oriented plotting, stacked EEG traces, topomaps, DataFrames, CSV export. Output: three plots and one CSV. |
+| L1.1 | [NumPy arrays versus lists](phase-01-numpy-scientific/lecture-01-numpy-arrays-vs-lists/notes.md) | Contiguous memory, `dtype`, vectorisation, measured speed and memory. Output: a benchmark table you measured yourself. |
+| L1.2 | [Indexing, slicing, view versus copy](phase-01-numpy-scientific/lecture-02-indexing-slicing-and-copies/notes.md) | 2D slicing, views and copies (`b.base is a`), when `.copy()` is mandatory. Output: six worked view/copy examples. |
+| L1.3 | [Broadcasting](phase-01-numpy-scientific/lecture-03-broadcasting/notes.md) | The three rules, `reshape(-1, 1)`, loop-free normalisation. Output: a normalisation function. |
+| L1.4 | [Axes, reductions, reshaping](phase-01-numpy-scientific/lecture-04-axes-reductions-and-reshaping/notes.md) | `axis=0/1`, `keepdims`, the 3D EEG shape `(trials, channels, time)`. Output: an EEG shape playground. |
+| L1.5 | [Matplotlib and pandas basics](phase-01-numpy-scientific/lecture-05-matplotlib-and-pandas/notes.md) | Object-oriented plotting, stacked EEG traces, topomaps, DataFrames, CSV export. Output: three plots and one CSV. |
 
-**Project: EEG Data Explorer.** A synthetic `(288, 22, 985)` EEG notebook with
-class-averaged traces, per-channel variance, and a scalp topomap.
+**Project: [EEG Data Explorer](phase-01-numpy-scientific/project-eeg-data-explorer/README.md).**
+A synthetic `(288, 22, 985)` EEG notebook with class-averaged traces, per-channel
+variance, and a scalp topomap.
+
+```bash
+cd phase-01-numpy-scientific/project-eeg-data-explorer
+python explorer.py
+python check_project.py
+```
 
 ## Phase 2: Machine Learning Foundations
 
@@ -289,20 +321,20 @@ python check_project.py
 
 ## Phase 3: EEG Signal Processing
 
-*7 lectures, ~16 hours. 2 published so far.*
+*7 lectures, ~16 hours. 4 published so far.*
 
 | ID | Lecture | Topics and output |
 | :--- | :--- | :--- |
 | L3.1 | [Brain signals and EEG basics](phase-03-eeg-signal-processing/lecture-01-brain-signals-and-eeg-basics/notes.md) | Neurons, the 10-20 system, Nyquist, montages, MNE `Info` and `RawArray`. Output: a six-channel trace and a layout. |
 | L3.2 | [Frequency bands and sensorimotor rhythm](phase-03-eeg-signal-processing/lecture-02-frequency-bands-and-smr/notes.md) | Delta through gamma, mu rhythm, ERD/ERS, the contralateral rule, Welch band power, P300, SSVEP. Output: an ERD topomap. |
-| L3.3 | Digital filtering | FIR versus IIR, the 4 to 40 Hz band-pass, 50/60 Hz notch, zero-phase filtering. Output: before and after spectra. |
-| L3.4 | Artifacts, ICA, temporal leakage | EOG/EMG/ECG removal, train-only ICA, filter edge effects. Output: ICA components and an edge-effect demo. |
+| L3.3 | [Digital filtering](phase-03-eeg-signal-processing/lecture-03-digital-filtering/notes.md) | FIR versus IIR, the 4 to 40 Hz band-pass, 50/60 Hz notch, zero-phase filtering. Output: before and after spectra. |
+| L3.4 | [Artifacts, ICA, temporal leakage](phase-03-eeg-signal-processing/lecture-04-artifacts-ica-and-temporal-leakage/ica_and_edge_demo.py) | EOG/EMG/ECG removal, train-only ICA, filter edge effects. Output: ICA components and an edge-effect demo. |
 | L3.5 | Epoching and the MNE workflow | Events, `mne.Epochs`, baseline correction, rejection, ERPs. Output: clean epochs and ERP plots. |
 | L3.6 | EEG feature extraction | Band power, covariance matrices, Hjorth parameters, wavelets, CSP preview. Output: covariance heatmaps. |
 | L3.7 | Covariance in depth | Symmetry, positive semi-definiteness, Ledoit-Wolf shrinkage, whitening. Output: the Phase 3 project. |
 
-Lectures 3.3 to 3.7 are being written and are not linked yet. Their titles and
-outputs above are the plan, not published files.
+Lecture 3.4 notes and lectures 3.5 to 3.7 are being written and are not linked
+yet. Their titles and outputs above are the plan, not published files.
 
 **Project: EEG Preprocessing Pipeline.** A reusable module:
 `raw -> 4-40 Hz band-pass -> 50 Hz notch -> train-only ICA -> epoching -> shrinkage covariance`,

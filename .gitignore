@@ -79,6 +79,8 @@ pca_variance.png
 channels_layout.png
 raw_eeg_plot.png
 erd_topomap.png
+filter_before_after.png
+ica_and_edge_demo.png
 plot_1_stacked_eeg.png
 plot_2_channel_variance.png
 plot_3_topomap.png

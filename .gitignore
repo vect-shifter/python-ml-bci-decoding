@@ -79,6 +79,17 @@ pca_variance.png
 channels_layout.png
 raw_eeg_plot.png
 erd_topomap.png
+plot_1_stacked_eeg.png
+plot_2_channel_variance.png
+plot_3_topomap.png
+explorer_dashboard.png
+
+# Project output: three figures and one table, rebuilt by explorer.py.
+figures/
+channel_variance_summary.csv
+
+# CSV exports from lecture scripts, regenerated on every run.
+trial_summary.csv
 
 # ------------------------------------------------------------- Secrets and logs
 .env

@@ -37,7 +37,6 @@ write a first paper.
 - [Who this is for](#who-this-is-for)
 - [How the course is built](#how-the-course-is-built)
 - [Course roadmap](#course-roadmap)
-- [Repository structure](#repository-structure)
 - [Quick start](#quick-start)
 - [Phase 0: Python Foundations](#phase-0-python-foundations)
 - [Phase 1: NumPy and Scientific Python](#phase-1-numpy-and-scientific-python)
@@ -101,117 +100,6 @@ curriculum, not an afterthought. A single-seed result is treated as an anecdote.
 
 Phase folders are published as the lectures are written. Nothing is pre-created
 and left empty.
-
-## Repository structure
-
-```text
-python-ml-bci-decoding/
-├── README.md
-├── requirements.txt
-├── LICENSE
-├── docs/
-│   └── what-is-bci.md        field primer for beginners, no code
-├── phase-00-python-foundations/
-│   ├── README.md
-│   ├── lecture-01-setup-and-first-program/
-│   │   ├── notes.md          lecture notes, in order
-│   │   ├── hello.py          the first program
-│   │   ├── check_env.py      verifies your environment
-│   │   └── exercises.py      practice tasks for this lecture
-│   ├── lecture-02-variables-and-types/
-│   │   ├── notes.md
-│   │   ├── bmi_calculator.py
-│   │   └── exercises.py
-│   ├── lecture-03-lists-tuples-dicts/
-│   │   ├── notes.md
-│   │   ├── eeg_metadata.py
-│   │   └── exercises.py
-│   ├── lecture-04-loops-and-conditions/
-│   │   ├── notes.md
-│   │   ├── fizzbuzz_filter.py
-│   │   └── exercises.py
-│   ├── lecture-05-functions-and-modules/
-│   │   ├── notes.md
-│   │   ├── utils.py
-│   │   ├── main.py
-│   │   └── exercises.py
-│   └── project-eeg-trial-organizer/
-│       ├── README.md
-│       ├── eeg_trial_organizer.py
-│       └── check_project.py
-├── phase-01-numpy-scientific/
-│   ├── README.md
-│   ├── lecture-01-numpy-arrays-vs-lists/
-│   │   ├── notes.md
-│   │   ├── numpy_benchmark.py
-│   │   └── exercises.py
-│   ├── lecture-02-indexing-slicing-and-copies/
-│   │   ├── notes.md
-│   │   ├── view_vs_copy_examples.py
-│   │   └── exercises.py
-│   ├── lecture-03-broadcasting/
-│   │   ├── notes.md
-│   │   ├── normalize_loop_free.py
-│   │   └── exercises.py
-│   ├── lecture-04-axes-reductions-and-reshaping/
-│   │   ├── notes.md
-│   │   ├── eeg_shape_playground.py
-│   │   └── exercises.py
-│   ├── lecture-05-matplotlib-and-pandas/
-│   │   ├── notes.md
-│   │   ├── plots_and_csv.py
-│   │   └── exercises.py
-│   └── project-eeg-data-explorer/
-│       ├── README.md
-│       ├── explorer.py
-│       └── check_project.py
-├── phase-02-machine-learning-foundations/
-│   ├── README.md
-│   ├── lecture-01-what-ml-is/
-│   │   ├── notes.md
-│   │   ├── ml_pipeline.py
-│   │   └── exercises.py
-│   ├── ...            lectures 02 to 08, same three files each
-│   └── project-classification-bake-off/
-│       ├── README.md
-│       ├── bake_off.py
-│       ├── leakage_demo.py
-│       ├── report_template.md
-│       └── check_project.py
-└── phase-03-eeg-signal-processing/
-    ├── README.md
-    ├── lecture-01-brain-signals-and-eeg-basics/
-    │   ├── notes.md
-    │   ├── raw_eeg_plot.py
-    │   └── exercises.py
-    ├── lecture-02-frequency-bands-and-smr/
-    │   ├── notes.md
-    │   ├── erd_topomap.py
-    │   └── exercises.py
-    ├── lecture-03-digital-filtering/
-    │   ├── notes.md
-    │   ├── filter_before_after.py
-    │   └── exercises.py
-    ├── lecture-04-artifacts-ica-and-temporal-leakage/
-    │   ├── notes.md
-    │   ├── ica_and_edge_demo.py
-    │   └── exercises.py
-    ├── lecture-05-epoching-and-mne-workflow/
-    │   ├── notes.md
-    │   ├── epochs_and_erp.py
-    │   └── exercises.py
-    ├── lecture-06-eeg-feature-extraction/
-    │   ├── notes.md
-    │   ├── covariance_heatmaps.py
-    │   └── exercises.py
-    ├── lecture-07-covariance-in-depth/
-    │   ├── notes.md
-    │   └── exercises.py
-    └── project-eeg-preprocessing-pipeline/
-        ├── README.md
-        ├── eeg_pipeline.py
-        └── check_project.py
-```
 
 Each lecture folder is self-contained: notes, runnable code, and exercises.
 
@@ -369,7 +257,7 @@ python check_project.py
 
 ## Phase 4: Classical BCI Decoding
 
-*7 lectures, ~18 hours.*
+*7 lectures, ~18 hours. Planned, not published yet.*
 
 | ID | Lecture | Topics and output |
 | :--- | :--- | :--- |

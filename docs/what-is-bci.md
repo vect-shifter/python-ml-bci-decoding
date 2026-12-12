@@ -315,7 +315,7 @@ lab and be useful in the first month.
 | ERD / ERS | Power decrease / increase in a band, relative to baseline. |
 | CSP | Common Spatial Patterns. Spatial filters that separate two classes. |
 | Covariance | How channels move together. A compact feature per trial. |
-| Riemannian | A geometry for covariance matrices, robust to some drift. |
+| Riemannian | A geometry for covariance matrices that tolerates some drift. |
 | Decoder | The model that turns features into a class. |
 | Online / offline | Live with feedback / recorded and analyzed later. |
 | Calibration | Training on data from the current user or session. |

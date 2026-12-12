@@ -133,7 +133,7 @@ What actually matters:
 
 - `n_estimators` more trees means smoother and slower, with diminishing returns
   after a few hundred.
-- `max_depth` the forest is fairly robust, but limiting depth still helps on
+- `max_depth` the forest is fairly forgiving, but limiting depth still helps on
   small noisy data.
 - `class_weight="balanced"` handles imbalanced classes.
 

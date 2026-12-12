@@ -119,7 +119,7 @@ Two settings that save time later:
 
 - **Open the course folder, not a single file:** `File > Open Folder`. Relative
   paths only work when the folder is the workspace.
-- **Select the interpreter:** `Ctrl+Shift+P` → **Python: Select Interpreter** →
+- **Select the interpreter:** `Ctrl+Shift+P` -> **Python: Select Interpreter** ->
   choose the one inside `.venv`. Do this after Part 2.
 
 ### Step 3: Verify both work

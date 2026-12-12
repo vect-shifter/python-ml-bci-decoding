@@ -354,10 +354,10 @@ Formatting options, after a colon:
 
 | Spec | Meaning | Example |
 | :--- | :--- | :--- |
-| `:.2f` | Fixed point, 2 decimals | `3.678` → `3.68` |
-| `:.1%` | Percent, 1 decimal | `0.856` → `85.6%` |
-| `:,` | Thousands separator | `1234567` → `1,234,567` |
-| `:>8` | Right-align in 8 characters | `42` → `      42` |
+| `:.2f` | Fixed point, 2 decimals | `3.678` -> `3.68` |
+| `:.1%` | Percent, 1 decimal | `0.856` -> `85.6%` |
+| `:,` | Thousands separator | `1234567` -> `1,234,567` |
+| `:>8` | Right-align in 8 characters | `42` -> `      42` |
 
 The `%` spec multiplies by 100 for you: `f"{0.856:.1%}"` prints `85.6%`, not
 `0.9%`. This is useful in Phase 2, where accuracies are naturally decimals.

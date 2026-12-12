@@ -4,7 +4,7 @@
 
 **Topics:** why lists are wrong for numbers, `shape` and `dtype`, contiguous memory, vectorisation, measured speed and memory
 **Expected output:** `numpy_benchmark.py` printing a memory and speed table, and seven solved checks in `exercises.py`
-**Requires:** [L0.5 Functions and modules](../phase-00-python-foundations/lecture-05-functions-and-modules/notes.md). You need to write a function, import a module, and read a traceback.
+**Requires:** [L0.5 Functions and modules](../../phase-00-python-foundations/lecture-05-functions-and-modules/notes.md). You need to write a function, import a module, and read a traceback.
 **Next:** [L1.2 Indexing, slicing and copies](../lecture-02-indexing-slicing-and-copies/notes.md)
 
 ## What this lecture is
